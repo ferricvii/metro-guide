@@ -62,7 +62,6 @@
       .station-result-copy span { color: var(--muted); font-size: 11px; }
       .result-arrow { color: #91a0b0; font-size: 21px; }
       .empty-results { padding: 24px 16px; border: 1px dashed #d6dee7; border-radius: 13px; color: #718094; font-size: 13px; text-align: center; }
-      .search-footnote { margin: 19px 3px 0; color: #98a3af; font-size: 11px; line-height: 1.7; }
       main { min-height: 100svh; }
       .viewer { position: relative; overflow: hidden; width: 100%; min-height: 540px; height: 100svh; background: #253747; isolation: isolate; }
       .scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: opacity .24s ease, transform .65s ease; }
@@ -155,7 +154,6 @@
       .station-result-copy span { font-size: 13px; }
       .results-heading { font-size: 13px; }
       .results-heading span:last-child { font-size: 12px; }
-      .search-footnote { font-size: 12px; }
 
       .direction-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; padding: 9px 16px; border: 1px solid #d6dee7; border-radius: 999px; background: #fff; font-size: 14px; box-shadow: 0 2px 8px rgb(23 42 58 / 5%); }
       .direction-back:hover { background: #eef3f9; }
@@ -199,7 +197,6 @@
             </form>
             <div class="results-heading"><span>검색 가능한 역</span><span id="results-count">2개 역</span></div>
             <div class="station-results" id="station-results" aria-live="polite"></div>
-            <p class="search-footnote">현재 길안내를 이용할 수 있는 역을 표시합니다.</p>
           </div>
         </section>
 
@@ -242,13 +239,13 @@
             <button class="direction-back" id="direction-back" type="button">← 승차·하차 선택</button>
             <div class="steps" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i></div>
             <h1 class="direction-heading" id="direction-title">지하철 방향을 선택해 주세요</h1>
-            <p class="direction-description">1호선 온양온천역 승차 방향을 선택해 주세요.</p>
+            <p class="direction-description">온양온천역 승차 방향을 선택해주세요.</p>
             <div class="direction-options">
               <button class="direction-choice" type="button" data-start-photo="1">
-                <span class="choice-icon" aria-hidden="true">🚉</span><span class="choice-text"><strong>아산 방향</strong><small>온양온천역 승강장 길안내</small></span><span class="result-arrow" aria-hidden="true">›</span>
+                <span class="choice-icon" aria-hidden="true">🚉</span><span class="choice-text"><strong>배방 방면</strong><small>광운대, 청량리, 서울역, 구로, 병점행</small></span><span class="result-arrow" aria-hidden="true">›</span>
               </button>
               <button class="direction-choice" type="button" data-start-photo="24">
-                <span class="choice-icon" aria-hidden="true">🚉</span><span class="choice-text"><strong>신창 방향</strong><small>온양온천역 승강장 길안내</small></span><span class="result-arrow" aria-hidden="true">›</span>
+                <span class="choice-icon" aria-hidden="true">🚉</span><span class="choice-text"><strong>신창 방면</strong><small>신창행</small></span><span class="result-arrow" aria-hidden="true">›</span>
               </button>
             </div>
           </div>
@@ -258,7 +255,7 @@
           <header class="topbar">
             <div class="brand" aria-label="역 안 길찾기">
               <span class="brand-icon" aria-hidden="true">↗</span>
-              <span class="brand-name"><strong id="guide-station-name">온양온천역 길안내</strong><span>STATION STREET VIEW</span></span>
+              <span class="brand-name"><strong id="guide-station-name">온양온천역</strong><span>STATION STREET VIEW</span></span>
             </div>
             <button class="back-to-search" id="back-to-search" type="button" aria-label="역 선택으로 돌아가기">
               <span aria-hidden="true">←</span> 역 선택
@@ -494,12 +491,12 @@
             activeMode = null;
             photoHistory = [];
             searchScreen.hidden = true;
-            guideStationName.textContent = `${station.name} 길안내`;
+            guideStationName.textContent = station.name;
             backToSearch.setAttribute(
               "aria-label",
-              station.requiresDirection ? "방향 선택으로 돌아가기" : "역 검색으로 돌아가기",
+              station.requiresDirection ? "뒤로가기" : "역 검색으로 돌아가기",
             );
-            backToSearch.lastChild.textContent = station.requiresDirection ? " 방향 선택" : " 역 검색";
+            backToSearch.lastChild.textContent = station.requiresDirection ? " 뒤로가기" : " 역 검색";
             if (station.requiresDirection) {
               journeyScreen.hidden = false;
               return;
