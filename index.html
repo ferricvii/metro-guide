@@ -99,6 +99,7 @@
       .coupon-hotspot { position: absolute; z-index: 4; width: 190px; height: 74px; padding: 0; border: 0; background: transparent; cursor: pointer; transform: translate(-50%, -50%); }
       .coupon-hotspot img { display: block; width: 100%; height: 100%; object-fit: contain; }
       .coupon-hotspot:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 50%; }
+      .station-arrow-badge { position: absolute; z-index: 4; right: 24px; bottom: 24px; display: block; width: clamp(280px, 38vw, 420px); height: auto; object-fit: contain; pointer-events: none; filter: drop-shadow(0 3px 8px rgb(0 0 0 / 35%)); }
       .coupon-screen { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; padding: 24px; background: rgb(0 0 0 / 14%); }
       .coupon-card { position: relative; display: grid; width: min(48vw, 500px); max-width: calc(100vw - 64px); max-height: 82svh; place-items: center; }
       .coupon-image { display: block; width: 100%; max-height: 82svh; object-fit: contain; }
@@ -125,6 +126,7 @@
         .direction-controls { top: 78%; width: min(100% - 32px, 380px); height: min(30vh, 230px); min-height: 180px; }
         .nav-arrow { width: 56px; height: 56px; }
         .coupon-hotspot { width: 150px; height: 59px; }
+        .station-arrow-badge { right: 14px; bottom: 14px; width: min(58vw, 300px); }
         .coupon-screen { padding: 24px; }
         .coupon-card { width: min(68vw, 420px); max-width: calc(100vw - 64px); max-height: 78svh; }
         .coupon-image { max-height: 78svh; }
@@ -154,6 +156,7 @@
       .station-result-copy span { font-size: 13px; }
       .results-heading { font-size: 13px; }
       .results-heading span:last-child { font-size: 12px; }
+      .search-footnote { font-size: 12px; }
 
       .direction-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; padding: 9px 16px; border: 1px solid #d6dee7; border-radius: 999px; background: #fff; font-size: 14px; box-shadow: 0 2px 8px rgb(23 42 58 / 5%); }
       .direction-back:hover { background: #eef3f9; }
@@ -273,6 +276,7 @@
           <button class="coupon-hotspot" id="coupon-hotspot" type="button" aria-label="쿠폰 보기" hidden>
             <img src="Coupon/할인_버튼.png" alt="" />
           </button>
+          <img class="station-arrow-badge" id="station-arrow-badge" alt="" hidden />
           <div class="direction-controls" aria-label="이동 방향 선택">
             <button class="nav-arrow nav-up" id="up-button" type="button" aria-label="다음 사진으로 이동" title="다음 사진으로 이동" hidden>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0L6.5 10.5M12 5l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -328,6 +332,7 @@
       const couponHotspot = document.querySelector("#coupon-hotspot");
       const couponScreen = document.querySelector("#coupon-screen");
       const couponBack = document.querySelector("#coupon-back");
+      const stationArrowBadge = document.querySelector("#station-arrow-badge");
       const buttons = {
         up: document.querySelector("#up-button"),
         down: document.querySelector("#down-button"),
@@ -433,6 +438,7 @@
           folder: "Line_1_Onyangoncheon_Station",
           extension: "webp",
           photoCount: 52,
+          arrowBadge: "Line_1_Onyangoncheon_Station/V1.png",
           requiresDirection: true,
           startPhotos: [1, 24],
           routes: onyangRoutes,
@@ -447,6 +453,7 @@
           folder: "Line_1_Sinchang_Station",
           extension: "webp",
           photoCount: 40,
+          arrowBadge: "Line_1_Sinchang_Station/V2.png",
           requiresDirection: false,
           startPhotos: [1],
           routes: sinchangRoutes,
@@ -634,6 +641,13 @@
         );
         buttons.down.title = buttons.down.getAttribute("aria-label");
         couponHotspot.hidden = couponIsOpen || currentPhoto !== 33 || activeStation?.name !== "온양온천역";
+        const hasVisibleArrow = !couponIsOpen
+          && Object.values(buttons).some((button) => !button.hidden);
+        stationArrowBadge.hidden = !hasVisibleArrow;
+        if (hasVisibleArrow && activeStation?.arrowBadge) {
+          stationArrowBadge.src = activeStation.arrowBadge;
+          stationArrowBadge.alt = `${activeStation.name} 안내 배지`;
+        }
         positionCouponHotspot();
       }
 
