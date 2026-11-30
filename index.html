@@ -142,6 +142,33 @@
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
       }
+
+      /* ===== 선택 화면 UI ===== */
+      :root { --muted: #5f6f80; --line1: #0052a4; }
+      .search-brand { margin-bottom: clamp(28px, 6vh, 56px); }
+      .search-brand .brand-icon { background: var(--line1); }
+      .search-brand .brand-name span { font-size: 12px; letter-spacing: .06em; }
+      .line-number { width: 48px; height: 48px; background: var(--line1); font-size: 19px; }
+      .station-result { min-height: 88px; transition: border-color .18s, transform .12s, box-shadow .18s; }
+      .station-result:active, .direction-choice:active { transform: scale(.985); }
+      .station-result-copy strong { font-size: 17px; }
+      .station-result-copy span { font-size: 13px; }
+      .results-heading { font-size: 13px; }
+      .results-heading span:last-child { font-size: 12px; }
+      .search-footnote { font-size: 12px; }
+
+      .direction-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; padding: 9px 16px; border: 1px solid #d6dee7; border-radius: 999px; background: #fff; font-size: 14px; box-shadow: 0 2px 8px rgb(23 42 58 / 5%); }
+      .direction-back:hover { background: #eef3f9; }
+      .steps { display: flex; gap: 6px; margin: 0 0 18px; }
+      .steps i { width: 22px; height: 6px; border-radius: 3px; background: #d5dde6; }
+      .steps i.done { background: #9fbbe0; }
+      .steps i.on { width: 36px; background: var(--line1); }
+      [data-journey="ride"] { order: -1; }
+      .direction-choice { justify-content: flex-start; gap: 16px; min-height: 100px; transition: border-color .18s, box-shadow .18s, transform .12s; }
+      .direction-choice .choice-icon { display: grid; flex: 0 0 auto; width: 52px; height: 52px; place-items: center; border-radius: 16px; background: #e8f0fc; color: var(--line1); font-size: 24px; font-weight: 800; }
+      .direction-choice .choice-text { display: grid; flex: 1; gap: 6px; }
+      .direction-choice strong { font-size: 18px; }
+      .direction-choice small { font-size: 13px; }
     </style>
   </head>
   <body>
@@ -179,14 +206,15 @@
         <section class="direction-screen" id="journey-screen" aria-labelledby="journey-title" hidden>
           <div class="direction-content">
             <button class="direction-back" id="journey-back" type="button">← 역 검색</button>
+            <div class="steps" aria-hidden="true"><i class="done"></i><i class="on"></i><i class=""></i></div>
             <h1 class="direction-heading" id="journey-title">승차 또는 하차를 선택해 주세요</h1>
             <p class="direction-description">온양온천역에서 이동할 내용을 선택해 주세요.</p>
             <div class="direction-options">
               <button class="direction-choice" type="button" data-journey="alight">
-                <span><strong>승차</strong><small>열차 방향을 선택합니다</small></span><span class="result-arrow" aria-hidden="true">›</span>
+                <span class="choice-icon" aria-hidden="true">🚪</span><span class="choice-text"><strong>하차</strong><small>이용할 출구를 선택합니다</small></span><span class="result-arrow" aria-hidden="true">›</span>
               </button>
               <button class="direction-choice" type="button" data-journey="ride">
-                <span><strong>하차</strong><small>이용할 출구를 선택합니다</small></span><span class="result-arrow" aria-hidden="true">›</span>
+                <span class="choice-icon" aria-hidden="true">🚆</span><span class="choice-text"><strong>승차</strong><small>열차 방향을 선택합니다</small></span><span class="result-arrow" aria-hidden="true">›</span>
               </button>
             </div>
           </div>
@@ -195,14 +223,15 @@
         <section class="direction-screen" id="exit-screen" aria-labelledby="exit-title" hidden>
           <div class="direction-content">
             <button class="direction-back" id="exit-back" type="button">← 승차·하차 선택</button>
+            <div class="steps" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i></div>
             <h1 class="direction-heading" id="exit-title">출구를 선택해 주세요</h1>
             <p class="direction-description">하차 후 이동할 출구를 선택해 주세요.</p>
             <div class="direction-options">
               <button class="direction-choice" type="button" data-exit-start="38">
-                <span><strong>1번 출구</strong></span><span class="result-arrow" aria-hidden="true">›</span>
+                <span class="choice-icon" aria-hidden="true">1</span><span class="choice-text"><strong>1번 출구</strong><small>출구까지 길안내</small></span><span class="result-arrow" aria-hidden="true">›</span>
               </button>
               <button class="direction-choice" type="button" data-exit-start="40">
-                <span><strong>2번 출구</strong></span><span class="result-arrow" aria-hidden="true">›</span>
+                <span class="choice-icon" aria-hidden="true">2</span><span class="choice-text"><strong>2번 출구</strong><small>출구까지 길안내</small></span><span class="result-arrow" aria-hidden="true">›</span>
               </button>
             </div>
           </div>
@@ -211,14 +240,15 @@
         <section class="direction-screen" id="direction-screen" aria-labelledby="direction-title" hidden>
           <div class="direction-content">
             <button class="direction-back" id="direction-back" type="button">← 승차·하차 선택</button>
+            <div class="steps" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i></div>
             <h1 class="direction-heading" id="direction-title">지하철 방향을 선택해 주세요</h1>
             <p class="direction-description">1호선 온양온천역 승차 방향을 선택해 주세요.</p>
             <div class="direction-options">
               <button class="direction-choice" type="button" data-start-photo="1">
-                <span><strong>아산 방향</strong><small>온양온천역 승강장 길안내</small></span><span class="result-arrow" aria-hidden="true">›</span>
+                <span class="choice-icon" aria-hidden="true">🚉</span><span class="choice-text"><strong>아산 방향</strong><small>온양온천역 승강장 길안내</small></span><span class="result-arrow" aria-hidden="true">›</span>
               </button>
               <button class="direction-choice" type="button" data-start-photo="24">
-                <span><strong>신창 방향</strong><small>온양온천역 승강장 길안내</small></span><span class="result-arrow" aria-hidden="true">›</span>
+                <span class="choice-icon" aria-hidden="true">🚉</span><span class="choice-text"><strong>신창 방향</strong><small>온양온천역 승강장 길안내</small></span><span class="result-arrow" aria-hidden="true">›</span>
               </button>
             </div>
           </div>
